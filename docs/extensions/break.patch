@@ -1,0 +1,13 @@
+diff --git a/src/compiler/statements.cpp b/src/compiler/statements.cpp
+index 0d3a5a3..98a0ecc 100644
+--- a/src/compiler/statements.cpp
++++ b/src/compiler/statements.cpp
+@@ -1003,6 +1003,8 @@ namespace Cstar
+     // Compile break: a jump whose target FIXBREAKS fills in.
+     void BREAKSTATEMENT(BlockLocal *bl)
+     {
++        if (BREAKPNT == 0)
++            ERROR(6);  // Syntax Error: not in a loop or switch
+         EMIT1(10, BREAKLOC[BREAKPNT]);  // jmp
+         BREAKLOC[BREAKPNT] = LC - 1;
+         INSYMBOL();

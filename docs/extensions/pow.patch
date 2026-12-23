@@ -1,0 +1,57 @@
+diff --git a/include/math.h b/include/math.h
+index b46ae78..df5ed84 100644
+--- a/include/math.h
++++ b/include/math.h
+@@ -19,6 +19,9 @@
+     float log(float x);
+     /* log of x using base e */
+ 
++    float pow(float x, float y);
++    /* x to the power y */
++
+     float sin(float x);
+     /* sine */
+ 
+diff --git a/src/common/cs_defines.h b/src/common/cs_defines.h
+index 7802c0a..e67365b 100644
+--- a/src/common/cs_defines.h
++++ b/src/common/cs_defines.h
+@@ -31,7 +31,7 @@
+ #define NKW 43           // keywords (KEY)
+ #define SYMBOLCNT 101    // scanner symbols (enum SYMBOL)
+ #define ERMAX 159        // compile error codes 0..ERMAX-1 (MSG)
+-#define LIBMAX 90        // library functions (LIBFUNC)
++#define LIBMAX 91        // library functions (LIBFUNC)
+ #define KMAX 10          // digits of an integer constant
+ #define LONGNMAX 2000000000  // largest number in a simulator command
+ #define BASESIZE 8       // words of the prefix of a frame (allocCallFrame)
+diff --git a/src/compiler/program.cpp b/src/compiler/program.cpp
+index ff5e4ba..d056436 100644
+--- a/src/compiler/program.cpp
++++ b/src/compiler/program.cpp
+@@ -370,6 +370,7 @@ namespace Cstar
+         LIBFINIT(88, "LOGF          ", 14);
+         LIBFINIT(89, "SINF          ", 11);
+         LIBFINIT(90, "COSF          ", 12);
++        LIBFINIT(91, "POW           ", 47);
+         arch = arch_init;
+     }
+     // Compile the program file: the ARCHITECTURE declaration, then the global block; on success
+diff --git a/src/interpreter/library.cpp b/src/interpreter/library.cpp
+index fc4be69..512c882 100644
+--- a/src/interpreter/library.cpp
++++ b/src/interpreter/library.cpp
+@@ -126,6 +126,13 @@ namespace Cstar
+             case 16:  // atan
+                 il->RS[CURPR->T] = atan(il->RS[CURPR->T]);
+                 break;
++            case 47:  // pow(x, y): two float arguments in [T-1] and [T], one result
++                CURPR->T--;
++                il->RS[CURPR->T] = pow(il->RS[CURPR->T], il->RS[CURPR->T + 1]);
++                il->S[CURPR->T] = RTAG;
++                if (!std::isfinite(il->RS[CURPR->T]))
++                    il->PS = InterpLocal::PS::OVRCHK;
++                break;
+             case 17:  // malloc
+             case 45:  // fmalloc
+                 xl.H1 = il->S[CURPR->T];

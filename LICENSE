@@ -1,0 +1,34 @@
+C*: COMPILER, SIMULATOR AND DOCUMENTATION - TERMS OF USE
+
+Copyright (c) 2026 Lixin Tao, for the modifications, additions and documentation
+of this edition.
+
+1. Earlier work. This edition is based on Dan Evans' C++ version of C*
+   (https://github.com/dde/cstar), which is Copyright (c) 2024 Dan Evans and
+   available under the MIT License in LICENSE-Dan-Evans.txt. That license
+   continues to apply to Dan Evans' work, and nothing here restricts it. The C*
+   language and the original Pascal system are the work of Bruce P. Lester,
+   Copyright (c) 2007 by Bruce P. Lester.
+
+2. Reading and trying. You may read this repository, and build and run the
+   programs for your own study and evaluation.
+
+3. Adoption needs prior approval. Before you adopt this edition, obtain the
+   approval of Prof. Lixin Tao, Pace University. To adopt means to use it in a
+   course or a research project, to redistribute it, or to base another project
+   or publication on it, with or without changes. To ask for approval, write to
+   Prof. Tao at ltao@pace.edu (Seidenberg School of Computer Science and
+   Information Systems, Pace University).
+
+4. Acknowledgement. Every adoption must acknowledge the history of the project:
+   the C* language and original system by Bruce P. Lester, the C++ version by
+   Dan Evans, and this edition by Lixin Tao. Keep this file,
+   LICENSE-Dan-Evans.txt and CREDITS.md with every copy.
+
+5. Textbook. Bruce P. Lester's textbook "The Art of Parallel Programming" is not
+   part of this repository, and these terms give no rights to it.
+
+6. No warranty. THE SOFTWARE AND DOCUMENTATION ARE PROVIDED "AS IS", WITHOUT
+   WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE AUTHORS OR
+   COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+   FROM THE SOFTWARE OR DOCUMENTATION OR THEIR USE.

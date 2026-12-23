@@ -1,0 +1,19 @@
+# build output
+build/
+*.obj
+*.exe
+# written by the simulator and the tools
+LISTFILE.TXT
+docs/dist/
+__pycache__/
+# Office and system files
+~$*
+.DS_Store
+Thumbs.db
+# the textbook and its programs are not distributed
+*[Aa]rt*[Pp]arallel*[Pp]rogramming*.pdf
+tests/textbook/
+tests/slow/
+tests/regress/RankSortParaStat.c
+tests/regress/ParallelIntegration.c
+tests/regress/mms.c

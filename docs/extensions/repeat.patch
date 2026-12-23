@@ -1,0 +1,204 @@
+diff --git a/src/common/cs_defines.h b/src/common/cs_defines.h
+index 7802c0a..ac2e46f 100644
+--- a/src/common/cs_defines.h
++++ b/src/common/cs_defines.h
+@@ -28,8 +28,8 @@
+ 
+ // ---- fixed by the design; changing one needs changes in the code ----
+ #define ALNG 14          // significant characters of an identifier (ALFA)
+-#define NKW 43           // keywords (KEY)
+-#define SYMBOLCNT 101    // scanner symbols (enum SYMBOL)
++#define NKW 44           // keywords (KEY)
++#define SYMBOLCNT 102    // scanner symbols (enum SYMBOL)
+ #define ERMAX 159        // compile error codes 0..ERMAX-1 (MSG)
+ #define LIBMAX 90        // library functions (LIBFUNC)
+ #define KMAX 10          // digits of an integer constant
+diff --git a/src/compiler/compiler_internal.h b/src/compiler/compiler_internal.h
+index d26e876..ff78d2c 100644
+--- a/src/compiler/compiler_internal.h
++++ b/src/compiler/compiler_internal.h
+@@ -140,6 +140,7 @@ namespace Cstar
+     void DOSTATEMENT(BlockLocal *bl);
+     void WHILESTATEMENT(BlockLocal *bl);
+     void COMMAEXPR(BlockLocal *bl, SYMBOL TESTSY);
++    void REPEATSTATEMENT(BlockLocal *bl);
+     void FORSTATEMENT(BlockLocal *bl);
+     void BLOCKSTATEMENT(BlockLocal *bl, bool block = true);
+     void FORALLSTATEMENT(BlockLocal *bl);
+diff --git a/src/compiler/cs_compile.h b/src/compiler/cs_compile.h
+index fdb4768..dc32e54 100644
+--- a/src/compiler/cs_compile.h
++++ b/src/compiler/cs_compile.h
+@@ -64,7 +64,7 @@ namespace Cstar
+         EOFSY,  INCLUDESY, ENUMSY, BITCOMPSY, BITANDSY, BITXORSY, BITINCLSY, PLUSEQ,
+         MINUSEQ, TIMESEQ, RDIVEQ, IMODEQ, SHORTSY, LONGSY, UNSIGNEDSY,
+         CULFTSY, CURGTSY, CUGLBSY, ARCHSY,
+-        CUSHAREDSY, CUSKIPSY   // CUDA: __shared__; __device__ etc. (skipped by the scanner)
++        CUSHAREDSY, CUSKIPSY, REPEATSY   // CUDA: __shared__; __device__ etc. (skipped by the scanner)
+     };
+     // The types.  The order matters: RESULTTYPE tests "A > INTS" for "not a number".
+     // STANTYPS is the set of simple ("standard") types: REALS, INTS, BOOLS and CHARS.
+@@ -178,6 +178,7 @@ namespace Cstar
+               "LONG          ",
+               "MOVE          ",
+               "NEW           ",
++              "REPEAT        ",
+               "RETURN        ",
+               "SHORT         ",
+               "STREAM        ",
+diff --git a/src/compiler/program.cpp b/src/compiler/program.cpp
+index ff5e4ba..e3a5ae2 100644
+--- a/src/compiler/program.cpp
++++ b/src/compiler/program.cpp
+@@ -87,25 +87,26 @@ namespace Cstar
+         KSY[22] = LONGSY;
+         KSY[23] = MOVESY;
+         KSY[24] = NEWSY;
+-        KSY[25] = RETURNSY;
+-        KSY[26] = SHORTSY;
+-        KSY[27] = CHANSY;
+-        KSY[28] = STRUCTSY;
+-        KSY[29] = SWITCHSY;
+-        KSY[30] = THENSY;
+-        KSY[31] = TOSY;
+-        KSY[32] = TYPESY;
+-        KSY[33] = UNIONSY;
+-        KSY[34] = UNSIGNEDSY;
+-        KSY[35] = VALUESY;
+-        KSY[36] = WHILESY;
+-        KSY[37] = CUSKIPSY;    // __constant__   (CUDA: the qualifiers that C* ignores)
+-        KSY[38] = CUSKIPSY;    // __device__
+-        KSY[39] = CUSKIPSY;    // __forceinline__
+-        KSY[40] = CUGLBSY;     // __global__
+-        KSY[41] = CUSKIPSY;    // __host__
+-        KSY[42] = CUSKIPSY;    // __restrict__
+-        KSY[43] = CUSHAREDSY;  // __shared__
++        KSY[25] = REPEATSY;
++        KSY[26] = RETURNSY;
++        KSY[27] = SHORTSY;
++        KSY[28] = CHANSY;
++        KSY[29] = STRUCTSY;
++        KSY[30] = SWITCHSY;
++        KSY[31] = THENSY;
++        KSY[32] = TOSY;
++        KSY[33] = TYPESY;
++        KSY[34] = UNIONSY;
++        KSY[35] = UNSIGNEDSY;
++        KSY[36] = VALUESY;
++        KSY[37] = WHILESY;
++        KSY[38] = CUSKIPSY;    // __constant__   (CUDA: the qualifiers that C* ignores)
++        KSY[39] = CUSKIPSY;    // __device__
++        KSY[40] = CUSKIPSY;    // __forceinline__
++        KSY[41] = CUGLBSY;     // __global__
++        KSY[42] = CUSKIPSY;    // __host__
++        KSY[43] = CUSKIPSY;    // __restrict__
++        KSY[44] = CUSHAREDSY;  // __shared__
+         SPS['('] = LPARENT;
+         SPS[')'] = RPARENT;
+         SPS[','] = COMMA;
+@@ -161,6 +162,7 @@ namespace Cstar
+ 
+         STATBEGSYS[IFSY] = true;
+         STATBEGSYS[WHILESY] = true;
++        STATBEGSYS[REPEATSY] = true;
+         STATBEGSYS[DOSY] = true;
+         STATBEGSYS[FORSY] = true;
+         STATBEGSYS[FORALLSY] = true;
+@@ -194,6 +196,7 @@ namespace Cstar
+ 
+         EXECSYS[IFSY] = true;
+         EXECSYS[WHILESY] = true;
++        EXECSYS[REPEATSY] = true;
+         EXECSYS[DOSY] = true;
+         EXECSYS[FORSY] = true;
+         EXECSYS[FORALLSY] = true;
+diff --git a/src/compiler/statements.cpp b/src/compiler/statements.cpp
+index 0d3a5a3..a76ea9b 100644
+--- a/src/compiler/statements.cpp
++++ b/src/compiler/statements.cpp
+@@ -47,6 +47,9 @@ namespace Cstar
+             } else if (SY == WHILESY)
+             {
+                 WHILESTATEMENT(bl);
++            } else if (SY == REPEATSY)
++            {
++                REPEATSTATEMENT(bl);
+             } else if (SY == FORSY)
+             {
+                 FORSTATEMENT(bl);
+@@ -421,6 +424,44 @@ namespace Cstar
+         }
+     }
+ 
++    // Compile "repeat (n) statement": run the statement n times.
++    //   repeat = "repeat" "(" expression ")" statement
++    // Code:   <n>; TOP: rpttest END; <s>; jmp TOP; END: pop
++    // The count stays on the stack while the loop runs, below the words that <s> uses; "break"
++    // jumps to END, so the pop removes the count on every way out of the loop.
++    void REPEATSTATEMENT(BlockLocal *bl)
++    {
++        ITEM X;
++        int TOP;
++        SYMSET su;
++        INSYMBOL();
++        if (SY == LPARENT)
++            INSYMBOL();
++        else
++            ERROR(9);  // expected: (
++        su = bl->FSYS;
++        su[RPARENT] = true;
++        EXPRESSION(bl, su, X);
++        if (X.TYP != INTS && X.TYP != NOTYP)
++            ERROR(34);  // Integer Type Required
++        if (SY == RPARENT)
++            INSYMBOL();
++        else
++            ERROR(4);  // expected: )
++        BREAKPNT = BREAKPNT + 1;
++        BREAKLOC[BREAKPNT] = 0;
++        CONTPNT = CONTPNT + 1;
++        CONTLOC[CONTPNT] = 0;
++        TOP = LC;
++        EMIT(118);  // rpttest
++        STATEMENT(bl, bl->FSYS);
++        EMIT1(10, TOP);  // jmp
++        CODE[TOP].Y = LC;
++        FIXBREAKS(LC);
++        FIXCONTS(LC - 1);
++        EMIT(111);  // pop
++    }
++
+     // Compile for (init; test; step) s.
+     // Code:   <init>; TEST: <e>; popjmpfalse END; jmp BODY; STEP: <step>; jmp TEST; BODY: <s>; jmp STEP; END:
+     // The step comes before the body in the text, and a one-pass compiler must emit code in the order
+diff --git a/src/interpreter/op_control.cpp b/src/interpreter/op_control.cpp
+index afdc9c0..56aef48 100644
+--- a/src/interpreter/op_control.cpp
++++ b/src/interpreter/op_control.cpp
+@@ -26,6 +26,13 @@ namespace Cstar
+                 CURPR->PC = (int)el.IR.Y;
+                 break;
+             }
++            case 118: {
++                if (il->S[CURPR->T] > 0)
++                    il->S[CURPR->T]--;
++                else
++                    CURPR->PC = el.IR.Y;
++                break;
++            }
+             // op 11 popjmpfalse: Pop [T]; jump to Y if it is 0 (false).
+             case 11: {
+                 // if0 pop,->op2
+diff --git a/src/interpreter/opcode_table.inc b/src/interpreter/opcode_table.inc
+index c0dd8ba..bee32bd 100644
+--- a/src/interpreter/opcode_table.inc
++++ b/src/interpreter/opcode_table.inc
+@@ -117,7 +117,7 @@
+     /* 115 */ op_channel,
+     /* 116 */ op_arith,
+     /* 117 */ op_arith,
+-    /* 118 */ op_missing,
++    /* 118 */ op_control,
+     /* 119 */ op_cuda,
+     /* 120 */ op_cuda,
+     /* 121 */ op_missing,
