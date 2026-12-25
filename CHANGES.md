@@ -31,6 +31,8 @@ Simulator:
   halt multicomputer programs with a remote-reference error;
 - calls return the stack size correctly (deep recursion and nested calls);
 - `(bool)` casts no longer fall into the next instruction (an MPI program halted);
+- `VARIATION ON`: the random number seed takes effect in the run that asks for it (the speeds
+  were drawn before the seed was read, so it took effect one `RUN` late);
 - the run report lists messages left unread in streams;
 - output lines may be any length; file paths up to 260 characters;
 - `MPI_Recv` with a too-small buffer says which message did not fit;

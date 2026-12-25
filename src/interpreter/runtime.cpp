@@ -115,6 +115,13 @@ namespace Cstar
                 free(SBP);
             }
         }
+        // Read the seed first: INITPROCTAB draws the processor speeds from it.
+        if (il->VARIATION)
+        {
+            std::cout << "Random Number Seed for Variation: ";
+            std::cin >> XR;
+            XR = XR + 52379.0;
+        }
         INITPROCTAB(il);
         ip = il->LINK;
         for (int I = 1; I <= BUFMAX - 1; I++)
@@ -158,13 +165,6 @@ namespace Cstar
         il->FLD[4] = 1;
         il->SEQTIME = 0;
         GPURESET(il);
-        if (il->VARIATION)
-        {
-            std::cout << "Random Number Seed for Variation: ";
-            std::cin >> XR;
-            XR = XR + 52379.0;
-        }
-
         il->PROLINECNT = 0;
         il->CLOCK = 0;
         il->ACPHEAD = new ACTIVEPROCESS();
