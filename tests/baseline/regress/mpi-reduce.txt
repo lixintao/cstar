@@ -1,0 +1,14 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*root processor is    0
+reduction result in root   18,   22,   30
+
+
+SEQUENTIAL EXECUTION TIME: 410
+PARALLEL EXECUTION TIME: 263
+SPEEDUP:    1.56
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 4
+*TERMINATE C* SYSTEM
+

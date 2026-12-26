@@ -11,7 +11,8 @@
 //   TESTVAR(address)     on a multicomputer: the word belongs to another processor (REMCHK)
 //   CHKVAR(address)      the TRACE command watches this word
 // A word of memory is typed at run time: S[a] == RTAG means that it holds a float, whose value is
-// in RS[a]; any other S[a] is the int, char, bool or address itself.
+// in RS[a]; any other S[a] is the int, char, bool or address itself.  LOADWORD (exec_internal.h)
+// copies a word to the stack.
 namespace Cstar
 {
     // Execute the instruction el.IR (one of the opcodes above) for process CURPR.
@@ -40,10 +41,7 @@ namespace Cstar
                     if (il->NUMTRACE > 0) {
                         CHKVAR(il, el.H1);
                     }
-                    il->S[CURPR->T] = il->S[el.H1];
-                    if (il->S[CURPR->T] == RTAG) {
-                        il->RS[CURPR->T] = il->RS[el.H1];
-                    }
+                    LOADWORD(il, CURPR->T, el.H1);
                 }
                 break;
             }
@@ -160,10 +158,7 @@ namespace Cstar
                 if (CURPR->T > CURPR->STACKSIZE) {
                     il->PS = InterpLocal::PS::STKCHK;
                 } else {
-                    il->S[CURPR->T] = il->S[el.H1];
-                    if (il->S[CURPR->T] == RTAG) {
-                        il->RS[CURPR->T] = il->RS[el.H1];
-                    }
+                    LOADWORD(il, CURPR->T, el.H1);
                 }
                 break;
             }
@@ -215,9 +210,7 @@ namespace Cstar
                             if (il->NUMTRACE > 0) {
                                 CHKVAR(il, el.H1);
                             }
-                            il->S[CURPR->T] = il->S[el.H1];
-                            if (il->S[el.H1] == RTAG)
-                                il->RS[CURPR->T] = il->RS[el.H1];
+                            LOADWORD(il, CURPR->T, el.H1);
                             el.H1++;
                         }
                     }
@@ -290,10 +283,7 @@ namespace Cstar
                     if (il->NUMTRACE > 0) {
                         CHKVAR(il, el.H1);
                     }
-                    if (il->S[el.H1] == RTAG) {
-                        il->RS[CURPR->T] = il->RS[el.H1];
-                    }
-                    il->S[CURPR->T] = il->S[el.H1];
+                    LOADWORD(il, CURPR->T, el.H1);
                 }
                 break;
             }
@@ -324,10 +314,7 @@ namespace Cstar
                     if (il->S[CURPR->T] == RTAG) {
                         il->RS[el.H1] = il->RS[CURPR->T];
                     }
-                    il->S[CURPR->T-1] = il->S[CURPR->T];
-                    if (il->S[CURPR->T] == RTAG) {
-                        il->RS[CURPR->T-1] = il->RS[CURPR->T];
-                    }
+                    LOADWORD(il, CURPR->T - 1, CURPR->T);
                     CURPR->T = CURPR->T - 1;
                 }
                 break;

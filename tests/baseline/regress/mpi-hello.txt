@@ -1,0 +1,24 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*clock1   26.0000
+clock2   37.0000
+clock1   39.0000
+clock3   48.0000
+clock2   50.0000
+Hello World from process    0 out of    2
+clock3   61.0000
+clock4   68.0000
+Hello World from process    1 out of    2
+clock5   77.0000
+clock4   81.0000
+clock5   90.0000
+
+
+SEQUENTIAL EXECUTION TIME: 165
+PARALLEL EXECUTION TIME: 110
+SPEEDUP:    1.50
+NUMBER OF PROCESSORS USED: 2
+NUMBER OF PROCESSES CREATED: 2
+*TERMINATE C* SYSTEM
+

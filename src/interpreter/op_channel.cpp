@@ -95,10 +95,8 @@ namespace Cstar
                     } else
                     {
                         il->S[CURPR->T] = il->VALUE[il->PNT];
-                        if (il->S[CURPR->T] == RTAG)
-                        {
-                            il->RS[CURPR->T] = il->RVALUE[il->PNT];
-                        }
+                        il->RS[CURPR->T] = (il->S[CURPR->T] == RTAG) ? il->RVALUE[il->PNT]
+                                                                    : il->S[CURPR->T];
                     }
                     il->LINK[il->PNT] = il->FREE;
                     il->FREE = il->PNT;

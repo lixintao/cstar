@@ -1,0 +1,18 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*
+CUDA NOTE: vadd<<<2, 32>>> ran 1-D blocks, as in CUDA, so threadIdx.y = blockIdx.y = 0; ARCHITECTURE GPU(2, 1, 64, 8) does not shape launches here.
+  For 2-D blocks launch with dim3, e.g. vadd<<<dim3(1, 2), dim3(8, 8)>>>(...).
+errors    0
+
+
+SEQUENTIAL EXECUTION TIME: 3188
+PARALLEL EXECUTION TIME: 3188
+SPEEDUP:    1.00
+NUMBER OF PROCESSORS USED: 1
+NUMBER OF PROCESSES CREATED: 1
+SIMULATED GPU (Tesla T4 model): 2 KERNEL LAUNCHES, KERNEL TIME 0.0066 ms
+  HOST<->DEVICE COPIES: 768 BYTES IN 0.0302 ms; GPU TIMELINE 0.0398 ms
+*TERMINATE C* SYSTEM
+

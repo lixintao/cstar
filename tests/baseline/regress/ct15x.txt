@@ -1,0 +1,23 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*i-sum =  0.0000 +   2.300
+i-sum =   2.300 +   3.400
+i-sum =   5.700 +   4.500
+i-sum =   10.20 +   5.600
+i-sum =   15.80 +   6.700
+i-sum =   22.50 +   7.800
+i-sum =   30.30 +   8.900
+i-sum =   39.20 +   9.100
+i-sum =   48.30 +   10.20
+i-sum =   58.50 +   11.30
+sum =   69.80
+
+
+SEQUENTIAL EXECUTION TIME: 627
+PARALLEL EXECUTION TIME: 627
+SPEEDUP:    1.00
+NUMBER OF PROCESSORS USED: 1
+NUMBER OF PROCESSES CREATED: 1
+**TERMINATE C* SYSTEM
+

@@ -1,0 +1,18 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*hello from main
+assigned literal
+literal argument
+process    1: total length   52 (expected 52)
+process    2: total length   52 (expected 52)
+process    3: total length   52 (expected 52)
+
+
+SEQUENTIAL EXECUTION TIME: 4550
+PARALLEL EXECUTION TIME: 2561
+SPEEDUP:    1.78
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 4
+*TERMINATE C* SYSTEM
+

@@ -1,0 +1,15 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*MPI_Recv in process 1 (rank 1): the message from rank 0, tag 7, has 5 value(s) of type MPI_INT; the receive allows 3 value(s) of type MPI_INT
+
+
+*** HALT AT 14 IN PROCESS 1 BECAUSE OF TOO MANY VALUES IN THE MESSAGE
+
+SEQUENTIAL EXECUTION TIME: 71
+PARALLEL EXECUTION TIME: 50
+SPEEDUP:    1.42
+NUMBER OF PROCESSORS USED: 2
+NUMBER OF PROCESSES CREATED: 2
+*TERMINATE C* SYSTEM
+

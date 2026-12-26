@@ -3,7 +3,7 @@
 
 Usage:
     python run_tests.py [--exe PATH] [--include DIR] [--out DIR] [--compare DIR]
-                        [--jobs N] [paths ...]
+                        [--update] [--no-baseline] [--jobs N] [paths ...]
 
 paths are .c files or directories (searched recursively); the default is every
 test folder next to this script.  Each program is run in a fresh scratch folder that
@@ -22,12 +22,19 @@ test's folder are copied next to it (C* source it includes with #include "name.i
 A test fails when an EXPECT line is missing from the output, or when the program
 does not compile, halts, deadlocks, crashes or times out without being told to.
 
---out saves every program's output (one .txt file per program); --compare DIR then
-reports every program whose output differs from the one saved in DIR. Comparing a
-new build with an old one this way shows exactly which results a change affects.
+Regression baseline: the folder baseline holds the whole output of every test, simulated times
+included. Every run is compared with it, and a program whose output changed is reported
+("CHANGED", with the first lines that differ); the exit status is then 1. This finds changes
+that no EXPECT line mentions. When a change is intended, look at the differences, then run
+    python run_tests.py --update
+which rewrites the files of the tests that pass; commit them together with the source.
+
+--compare DIR compares with the outputs in DIR instead; --no-baseline does not compare.
+--out DIR saves every program's output (one .txt file per program) in DIR.
 """
 import argparse
 import concurrent.futures as cf
+import difflib
 import os
 import pathlib
 import re
@@ -39,6 +46,7 @@ import time
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
+BASELINE = HERE / "baseline"
 TIMEOUT = 600
 
 
@@ -182,19 +190,29 @@ def collect(paths):
     return files
 
 
+def changed_lines(old, new, limit=6):
+    """The first lines that differ, for the report."""
+    d = [x for x in difflib.unified_diff(old.splitlines(), new.splitlines(), n=0, lineterm="")
+         if x[:1] in "+-" and x[:3] not in ("+++", "---")]
+    more = [f"        ... {len(d) - limit} more"] if len(d) > limit else []
+    return "\n".join(["        " + x for x in d[:limit]] + more)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--exe", default=str(default_exe()))
     ap.add_argument("--include", default=str(ROOT / "include"))
     ap.add_argument("--out", help="save each program's output here")
-    ap.add_argument("--compare", help="compare outputs with those saved in this folder")
+    ap.add_argument("--compare", default=str(BASELINE), help="compare outputs with those saved in this folder")
+    ap.add_argument("--no-baseline", action="store_true", help="do not compare outputs")
+    ap.add_argument("--update", action="store_true", help="save the outputs of passing tests as the baseline")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("--quiet", action="store_true", help="list only failures")
     ap.add_argument("paths", nargs="*")
     a = ap.parse_args()
     exe = pathlib.Path(a.exe).resolve()
     include = pathlib.Path(a.include).resolve()
-    paths = a.paths or [d for d in sorted(HERE.iterdir()) if d.is_dir() and d.name not in ("out", "__pycache__")]
+    paths = a.paths or [d for d in sorted(HERE.iterdir()) if d.is_dir() and d.name not in ("out", "baseline", "__pycache__")]
     files = collect(paths)
     if not files:
         sys.exit("no test programs found")
@@ -211,7 +229,13 @@ def main():
             results[f] = out
     nfail = 0
     ndiff = 0
-    base = pathlib.Path(os.path.commonpath([str(f.parent) for f in files]))
+    files = [f.resolve() for f in files]
+    results = {f.resolve(): out for f, out in results.items()}
+    # names relative to the tests folder; for programs elsewhere, to their common folder
+    base = HERE
+    if not all(HERE in f.parents for f in files):
+        base = pathlib.Path(os.path.commonpath([str(f.parent) for f in files]))
+    compare = None if a.no_baseline or a.update else pathlib.Path(a.compare)
     for f in files:
         out = results[f]
         rel = f.relative_to(base)
@@ -220,21 +244,27 @@ def main():
             dst = out_dir / rel.with_suffix(".txt")
             dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_text(out, encoding="utf-8")
+        if a.update and not problems:
+            dst = BASELINE / rel.with_suffix(".txt")
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(out, encoding="utf-8", newline="\n")
         diff = ""
-        if a.compare:
-            old = pathlib.Path(a.compare) / rel.with_suffix(".txt")
+        if compare:
+            old = compare / rel.with_suffix(".txt")
             if not old.exists():
-                diff = "  (new)"
+                diff = "  (no baseline)"
             elif old.read_text(encoding="utf-8") != out:
-                diff = "  DIFFERS"
+                diff = "  CHANGED\n" + changed_lines(old.read_text(encoding="utf-8"), out)
                 ndiff += 1
         if problems:
             nfail += 1
-            print(f"FAIL {rel}{diff}: " + "; ".join(problems))
+            print(f"FAIL {rel}: " + "; ".join(problems) + diff)
         elif not a.quiet or diff:
             print(f"pass {rel}{diff}")
-    print(f"\n{len(files) - nfail} of {len(files)} passed" + (f", {ndiff} outputs differ" if a.compare else ""))
-    sys.exit(1 if nfail else 0)
+    print(f"\n{len(files) - nfail} of {len(files)} passed" + (f", {ndiff} outputs changed" if compare else ""))
+    if a.update:
+        print(f"baseline saved in {BASELINE}")
+    sys.exit(1 if nfail or ndiff else 0)
 
 
 if __name__ == "__main__":

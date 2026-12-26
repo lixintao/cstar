@@ -1,0 +1,31 @@
+
+                          C* COMPILER AND
+                 PARALLEL COMPUTER SIMULATION SYSTEM 
+                  C* 2027 (VER. 2.3c++, CS610 edition)
+
+     (C) Copyright 2007 by Bruce P. Lester, All Rights Reserved
+
+
+  Basic Commands:
+    *OPEN filename - Open and Compile your program source file
+    *RUN - Initialize and run your program from the beginning
+    *CLOSE - Close your program source file to allow editing
+    *EXIT - Terminate this C* System
+    *HELP - Show a complete list of commands
+
+*
+    9     f<<<1, 1>>>(d); 
+ ****         ^157
+
+
+ COMPILATION ERRORS
+
+ ERROR CODES
+157  CUDA Kernel Launch       
+
+PROGRAM SOURCE FILE IS NOW CLOSED TO ALLOW EDITING
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*Must Open a Program Source File First
+*TERMINATE C* SYSTEM
+

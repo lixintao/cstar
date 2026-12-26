@@ -1973,8 +1973,11 @@ in the public repository. A test is a C\* program with its expected
 output in a comment, `EXPECT: text`, or `EXPECT-HALT`, `EXPECT-COMPILE-ERROR`. When you correct a bug,
 first write the test that fails.
 
-`--out DIR` saves all outputs, and `--compare DIR` compares a later run with them. This finds *unintended*
-changes, for instance of simulated times, that no `EXPECT` line mentions. For a change that should not
+The whole output of every test is also saved, in `tests/baseline`, and every run is compared with it.
+This finds *unintended* changes, for instance of simulated times, that no `EXPECT` line mentions. Such a
+program is listed as `CHANGED`, with the lines that differ. If you intended the change, run the tests with
+`--update` to save the new outputs, and commit them together with the source. Dan Evans tests his version
+of C\* in the same way. For a change that should not
 affect behaviour at all, such as comments, you can compare the executables: the comments of this
 edition were checked in this way with the reproducible-build option of Visual C++ (`/Brepro`).
 

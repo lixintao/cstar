@@ -1,0 +1,28 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*MPI_Init() rank    0 returns    1
+MPI_Init() rank    1 returns    1
+MPI_Init() rank    2 returns    1
+MPI_Init() rank    3 returns    1
+send buffer in processor    0:   1,    2,    3
+send buffer in processor    1:   4,    5,    6
+send buffer in processor    2:   7,    8,    9
+send buffer in processor    3:  10,   11,   12
+reduction result in processor    0: 280,  880, 1944
+reduction result in processor    1: 280,  880, 1944
+reduction result in processor    3: 280,  880, 1944
+MPI_Finalize() rank    1 returns    1
+MPI_Finalize() rank    0 returns    1
+reduction result in processor    2: 280,  880, 1944
+MPI_Finalize() rank    3 returns    1
+MPI_Finalize() rank    2 returns    1
+
+
+SEQUENTIAL EXECUTION TIME: 681
+PARALLEL EXECUTION TIME: 329
+SPEEDUP:    2.07
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 4
+*TERMINATE C* SYSTEM
+

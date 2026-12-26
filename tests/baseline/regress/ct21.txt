@@ -1,0 +1,15 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*
+p1 size:   1, p2 size:   1
+starting id    2,   0,   0
+
+
+SEQUENTIAL EXECUTION TIME: 195
+PARALLEL EXECUTION TIME: 221
+SPEEDUP:    0.88
+NUMBER OF PROCESSORS USED: 3
+NUMBER OF PROCESSES CREATED: 3
+*TERMINATE C* SYSTEM
+

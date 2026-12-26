@@ -1,0 +1,23 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*
+no waiting message
+received A
+received AB
+received ABC
+received ABCD
+received ABCDE
+received ABCDEF
+received ABCDEFG
+received ABCDEFGH
+received ABCDEFGHI
+
+
+SEQUENTIAL EXECUTION TIME: 2010
+PARALLEL EXECUTION TIME: 1685
+SPEEDUP:    1.19
+NUMBER OF PROCESSORS USED: 2
+NUMBER OF PROCESSES CREATED: 2
+*TERMINATE C* SYSTEM
+

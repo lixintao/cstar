@@ -17,3 +17,7 @@ tests/slow/
 tests/regress/RankSortParaStat.c
 tests/regress/ParallelIntegration.c
 tests/regress/mms.c
+tests/baseline/textbook/
+tests/baseline/regress/RankSortParaStat.txt
+tests/baseline/regress/ParallelIntegration.txt
+tests/baseline/regress/mms.txt

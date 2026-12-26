@@ -1,0 +1,24 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*Out starting
+main starting
+main after Producer fork
+Producer starting
+main after Consumer fork
+Producer ending
+Consumer starting
+main after join 1
+Consumer ending
+main after join 2
+main ending
+Out ending
+
+
+SEQUENTIAL EXECUTION TIME: 4579
+PARALLEL EXECUTION TIME: 4375
+SPEEDUP:    1.05
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 4
+*TERMINATE C* SYSTEM
+

@@ -1,0 +1,16 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*ia[   1]=   1
+ia[   2]=   2
+ia[   3]=   3
+sum=   6
+
+
+SEQUENTIAL EXECUTION TIME: 178
+PARALLEL EXECUTION TIME: 178
+SPEEDUP:    1.00
+NUMBER OF PROCESSORS USED: 1
+NUMBER OF PROCESSES CREATED: 1
+*TERMINATE C* SYSTEM
+

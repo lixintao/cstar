@@ -1,0 +1,31 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*
+starting counter is    0
+process    1 incremented the counter   13 times
+process    2 incremented the counter   13 times
+process    3 incremented the counter   13 times
+process    4 incremented the counter   13 times
+process    5 incremented the counter   13 times
+process    6 incremented the counter   13 times
+process    7 incremented the counter   13 times
+process    8 incremented the counter   13 times
+process    9 incremented the counter   13 times
+process   10 incremented the counter   13 times
+process   11 incremented the counter   13 times
+process   12 incremented the counter   13 times
+process   13 incremented the counter   13 times
+process   14 incremented the counter   13 times
+process   15 incremented the counter   13 times
+process   16 incremented the counter   13 times
+final counter is  208
+
+
+SEQUENTIAL EXECUTION TIME: 5521
+PARALLEL EXECUTION TIME: 565
+SPEEDUP:    9.77
+NUMBER OF PROCESSORS USED: 17
+NUMBER OF PROCESSES CREATED: 17
+*TERMINATE C* SYSTEM
+

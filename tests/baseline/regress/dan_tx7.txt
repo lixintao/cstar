@@ -1,0 +1,32 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*Out starting pid   1
+msg: main starting
+main starting
+nxt: main after Producer fork
+main after Producer fork
+nxt: Producer starting
+Producer starting
+nxt: main after Consumer fork
+main after Consumer fork
+nxt: Producer ending
+Producer ending
+nxt: Consumer starting
+Consumer starting
+nxt: main after join 1
+main after join 1
+nxt: Consumer ending
+Consumer ending
+nxt: 
+Out ending
+
+
+SEQUENTIAL EXECUTION TIME: 7289
+PARALLEL EXECUTION TIME: 7102
+SPEEDUP:    1.03
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 4
+2 UNREAD MESSAGES IN STREAM (CHANNEL 1)
+*TERMINATE C* SYSTEM
+

@@ -1,0 +1,14 @@
+=== DELAY 100 ===
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+**received    1    2    3  (expected 1 2 3)
+
+
+SEQUENTIAL EXECUTION TIME: 307
+PARALLEL EXECUTION TIME: 1097
+SPEEDUP:    0.28
+NUMBER OF PROCESSORS USED: 3
+NUMBER OF PROCESSES CREATED: 3
+*TERMINATE C* SYSTEM
+

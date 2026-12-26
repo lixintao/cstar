@@ -1,0 +1,21 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*integer stream size    2
+sending    1
+received    1
+sending    2
+received    2
+sending    3
+received    3
+sending    4
+received    4
+
+
+SEQUENTIAL EXECUTION TIME: 261
+PARALLEL EXECUTION TIME: 261
+SPEEDUP:    1.00
+NUMBER OF PROCESSORS USED: 1
+NUMBER OF PROCESSES CREATED: 1
+*TERMINATE C* SYSTEM
+

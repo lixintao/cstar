@@ -1,0 +1,20 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*start             5.250000
+malloc             0.000000
+x             6.250000 chained             0.000000
+x             6.250000 function             0.000000
+x             6.250000 memset             0.000000
+sum             7.500000
+x             7.500000 struct             0.000000
+x             8.500000 stream             0.000000
+
+
+SEQUENTIAL EXECUTION TIME: 204
+PARALLEL EXECUTION TIME: 204
+SPEEDUP:    1.00
+NUMBER OF PROCESSORS USED: 1
+NUMBER OF PROCESSES CREATED: 1
+*TERMINATE C* SYSTEM
+

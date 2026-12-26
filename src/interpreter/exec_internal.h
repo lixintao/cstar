@@ -78,6 +78,16 @@ namespace Cstar
     int ACTIVECOUNT(InterpLocal *il);
     void SLICE(InterpLocal *il);
     int findProcessor(PROCTAB *proctab, int &used);
+    // Copy the word at address SRC to the stack word DST (every instruction that loads a value).
+    // A word without the tag RTAG gets the float value of its integer: a float that was never
+    // written, or was cleared by cudaMemset, then reads as 0.0 and not as the float that DST
+    // held before.
+    inline void LOADWORD(InterpLocal *il, int DST, int SRC)
+    {
+        int WORD = il->S[SRC];
+        il->RS[DST] = (WORD == RTAG) ? il->RS[SRC] : WORD;
+        il->S[DST] = WORD;
+    }
     int allocCallFrame(InterpLocal *il, PRD *proc, int funcLoc);
     void returnFromCall(InterpLocal *il, PRD *proc, bool WITHVALUE);
     void EXECUTE(InterpLocal *il);

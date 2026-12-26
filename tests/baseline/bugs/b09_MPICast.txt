@@ -1,0 +1,16 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*rank    0 ok
+rank    1 ok
+rank    2 ok
+rank    3 ok
+
+
+SEQUENTIAL EXECUTION TIME: 245
+PARALLEL EXECUTION TIME: 92
+SPEEDUP:    2.66
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 4
+*TERMINATE C* SYSTEM
+

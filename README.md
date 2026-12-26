@@ -67,7 +67,8 @@ Programs to try are in `docs/examples` and `tests` (for example `tests/regress/P
 | `src/compiler` | `scanner`, `block`, `declarations`, `statements`, `expressions`, `stdprocs`, `symbols`, `types`, `syntax` (error recovery), `codegen`, `program`, `main` |
 | `src/interpreter` | `execute` (fetch-execute loop), `op_*` (the instructions by kind), `scheduler` (processes, time, network), `memory`, `runtime`, `library`, `mpi`, `cuda` (GPU model), `commands`, `variables`, `displays` (shell and debugger), `gui_*` (workbench) |
 | `include` | the header files that C\* programs include |
-| `tests` | test programs and `run_tests.py` |
+| `tests` | test programs, `run_tests.py`, and the saved outputs (`baseline`) that every run is compared with |
+| `jupyter` | C\* in Jupyter notebooks: the `%%cstar` cell command and a demo |
 | `docs` | the documentation, `examples` for the book, and `extensions`: worked changes as patches |
 | `tools` | `opcodes.py` (the instruction table), `embed_page.py` (puts the workbench page into the program) |
 
@@ -78,8 +79,7 @@ state the grammar rule they implement and the code they generate.
 
     python tests/run_tests.py                       all programs
     python tests/run_tests.py tests/bugs            one folder
-    python tests/run_tests.py --out before          save all outputs ...
-    python tests/run_tests.py --compare before      ... and list what a change altered
+    python tests/run_tests.py --update              accept changed outputs as the new baseline
 
 The programs of the textbook, which are further tests, are not in the public repository.
 `build.bat asan` and `sh build.sh asan`

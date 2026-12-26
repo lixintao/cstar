@@ -1,0 +1,40 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*MPI_Cart_create test world rank    1 processors    4
+MPI_Cart_create test world rank    0 processors    4
+process world rank    1 cart dimensions    2
+MPI_Cart_create test world rank    2 processors    4
+MPI_Cart_create test world rank    3 processors    4
+process world rank    0 cart dimensions    2
+process world rank    1 cart coords (   0,   1)
+process world rank    2 cart dimensions    2
+process world rank    0 cart coords (   0,   0)
+process world rank    2 cart coords (   1,   0)
+process world rank    3 cart dimensions    2
+process world rank    1 cart rank    1 from cart coords
+process world rank    0 cart rank    0 from cart coords
+process cart rank    1 to cart coords (   0,   1)
+process world rank    2 cart rank    2 from cart coords
+process world rank    3 cart coords (   1,   1)
+process cart rank    0 to cart coords (   0,   0)
+process cart rank    2 to cart coords (   1,   0)
+process world rank    3 cart rank    3 from cart coords
+shift from my cart rank    1 dimension    0 direction    1 receiver    3
+process cart rank    3 to cart coords (   1,   1)
+shift from my cart rank    0 dimension    0 direction    1 receiver    2
+MPI WTime    310
+shift from my cart rank    2 dimension    0 direction    1 receiver    0
+MPI WTime    335
+MPI WTime    335
+shift from my cart rank    3 dimension    0 direction    1 receiver    1
+MPI WTime    360
+
+
+SEQUENTIAL EXECUTION TIME: 1033
+PARALLEL EXECUTION TIME: 494
+SPEEDUP:    2.09
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 4
+*TERMINATE C* SYSTEM
+

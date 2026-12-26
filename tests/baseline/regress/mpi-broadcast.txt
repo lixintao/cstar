@@ -1,0 +1,19 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*clock before broadcast   47.0 in    0
+clock before broadcast   47.0 in    1
+clock before broadcast   47.0 in    2
+clock before broadcast   47.0 in    3
+received m at    113 in    1
+received m at    113 in    2
+received m at    148 in    3
+
+
+SEQUENTIAL EXECUTION TIME: 344
+PARALLEL EXECUTION TIME: 188
+SPEEDUP:    1.83
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 4
+*TERMINATE C* SYSTEM
+

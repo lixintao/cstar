@@ -1,0 +1,20 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*   1 en agg
+process    3 aggr   1.50
+process    2 aggr   1.50
+process    5 aggr   3.50
+process    4 aggr   3.50
+finished
+   1 ex msg
+
+
+SEQUENTIAL EXECUTION TIME: 848
+PARALLEL EXECUTION TIME: 621
+SPEEDUP:    1.37
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 6
+1 PROCESS NOT JOINED
+*TERMINATE C* SYSTEM
+

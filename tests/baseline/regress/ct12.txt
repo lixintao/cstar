@@ -1,0 +1,33 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*values[   1] =   9.820
+values[   2] =   4.250
+values[   3] =   4.330
+values[   4] =   6.630
+values[   5] =   7.500
+values[   6] =   1.110
+values[   7] =   8.530
+values[   8] =   7.610
+values[   9] =   8.810
+values[  10] =   4.310
+i-sum =  0.0000 +   9.820
+i-sum =   9.820 +   4.250
+i-sum =   14.07 +   4.330
+i-sum =   18.40 +   6.630
+i-sum =   25.03 +   7.500
+i-sum =   32.53 +   1.110
+i-sum =   33.64 +   8.530
+i-sum =   42.17 +   7.610
+i-sum =   49.78 +   8.810
+i-sum =   58.59 +   4.310
+sum =   62.90
+
+
+SEQUENTIAL EXECUTION TIME: 706
+PARALLEL EXECUTION TIME: 706
+SPEEDUP:    1.00
+NUMBER OF PROCESSORS USED: 1
+NUMBER OF PROCESSES CREATED: 1
+*TERMINATE C* SYSTEM
+

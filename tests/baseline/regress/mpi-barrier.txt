@@ -1,0 +1,20 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*clock before barrier   33.0 in    0
+clock before barrier   37.0 in    1
+clock before barrier   37.0 in    2
+clock before barrier   37.0 in    3
+clock after barrier    122 in    1
+clock after barrier    157 in    0
+clock after barrier    157 in    3
+clock after barrier    192 in    2
+
+
+SEQUENTIAL EXECUTION TIME: 253
+PARALLEL EXECUTION TIME: 222
+SPEEDUP:    1.14
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 4
+*TERMINATE C* SYSTEM
+

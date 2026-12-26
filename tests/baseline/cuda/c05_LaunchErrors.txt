@@ -1,0 +1,16 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*
+CUDA error: too many threads per block (the T4 allows 1024, and z <= 64)
+
+
+*** HALT AT 10 IN PROCESS 0 BECAUSE OF CUDA ERROR
+
+SEQUENTIAL EXECUTION TIME: 22
+PARALLEL EXECUTION TIME: 22
+SPEEDUP:    1.00
+NUMBER OF PROCESSORS USED: 1
+NUMBER OF PROCESSES CREATED: 1
+*TERMINATE C* SYSTEM
+

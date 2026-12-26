@@ -1,0 +1,140 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*   0:  iscntrl
+   1:  iscntrl
+   2:  iscntrl
+   3:  iscntrl
+   4:  iscntrl
+   5:  iscntrl
+   6:  iscntrl
+   7:  iscntrl
+   8:  iscntrl
+   9:  iscntrl isspace
+  10:  iscntrl isspace
+  11:  iscntrl isspace
+  12:  iscntrl isspace
+  13:  iscntrl isspace
+  14:  iscntrl
+  15:  iscntrl
+  16:  iscntrl
+  17:  iscntrl
+  18:  iscntrl
+  19:  iscntrl
+  20:  iscntrl
+  21:  iscntrl
+  22:  iscntrl
+  23:  iscntrl
+  24:  iscntrl
+  25:  iscntrl
+  26:  iscntrl
+  27:  iscntrl
+  28:  iscntrl
+  29:  iscntrl
+  30:  iscntrl
+  31:  iscntrl
+  isprint isspace
+! isgraph isprint
+" isgraph isprint ispunct
+# isgraph isprint ispunct
+$ isgraph isprint ispunct
+% isgraph isprint ispunct
+& isgraph isprint ispunct
+' isgraph isprint ispunct
+( isgraph isprint ispunct
+) isgraph isprint ispunct
+* isgraph isprint ispunct
++ isgraph isprint ispunct
+, isgraph isprint ispunct
+- isgraph isprint ispunct
+. isgraph isprint ispunct
+/ isgraph isprint ispunct
+0 isalnum isdigit isgraph isprint isxdigit
+1 isalnum isdigit isgraph isprint isxdigit
+2 isalnum isdigit isgraph isprint isxdigit
+3 isalnum isdigit isgraph isprint isxdigit
+4 isalnum isdigit isgraph isprint isxdigit
+5 isalnum isdigit isgraph isprint isxdigit
+6 isalnum isdigit isgraph isprint isxdigit
+7 isalnum isdigit isgraph isprint isxdigit
+8 isalnum isdigit isgraph isprint isxdigit
+9 isalnum isdigit isgraph isprint isxdigit
+: isgraph isprint ispunct
+; isgraph isprint ispunct
+< isgraph isprint ispunct
+= isgraph isprint ispunct
+> isgraph isprint ispunct
+? isgraph isprint ispunct
+@ isgraph isprint ispunct
+A isalnum isalpha isgraph isprint isupper isxdigit
+B isalnum isalpha isgraph isprint isupper isxdigit
+C isalnum isalpha isgraph isprint isupper isxdigit
+D isalnum isalpha isgraph isprint isupper isxdigit
+E isalnum isalpha isgraph isprint isupper isxdigit
+F isalnum isalpha isgraph isprint isupper isxdigit
+G isalnum isalpha isgraph isprint isupper
+H isalnum isalpha isgraph isprint isupper
+I isalnum isalpha isgraph isprint isupper
+J isalnum isalpha isgraph isprint isupper
+K isalnum isalpha isgraph isprint isupper
+L isalnum isalpha isgraph isprint isupper
+M isalnum isalpha isgraph isprint isupper
+N isalnum isalpha isgraph isprint isupper
+O isalnum isalpha isgraph isprint isupper
+P isalnum isalpha isgraph isprint isupper
+Q isalnum isalpha isgraph isprint isupper
+R isalnum isalpha isgraph isprint isupper
+S isalnum isalpha isgraph isprint isupper
+T isalnum isalpha isgraph isprint isupper
+U isalnum isalpha isgraph isprint isupper
+V isalnum isalpha isgraph isprint isupper
+W isalnum isalpha isgraph isprint isupper
+X isalnum isalpha isgraph isprint isupper
+Y isalnum isalpha isgraph isprint isupper
+Z isalnum isalpha isgraph isprint isupper
+[ isgraph isprint ispunct
+\ isgraph isprint ispunct
+] isgraph isprint ispunct
+^ isgraph isprint ispunct
+_ isgraph isprint ispunct
+` isgraph isprint ispunct
+a isalnum isalpha isgraph islower isprint isxdigit
+b isalnum isalpha isgraph islower isprint isxdigit
+c isalnum isalpha isgraph islower isprint isxdigit
+d isalnum isalpha isgraph islower isprint isxdigit
+e isalnum isalpha isgraph islower isprint isxdigit
+f isalnum isalpha isgraph islower isprint isxdigit
+g isalnum isalpha isgraph islower isprint
+h isalnum isalpha isgraph islower isprint
+i isalnum isalpha isgraph islower isprint
+j isalnum isalpha isgraph islower isprint
+k isalnum isalpha isgraph islower isprint
+l isalnum isalpha isgraph islower isprint
+m isalnum isalpha isgraph islower isprint
+n isalnum isalpha isgraph islower isprint
+o isalnum isalpha isgraph islower isprint
+p isalnum isalpha isgraph islower isprint
+q isalnum isalpha isgraph islower isprint
+r isalnum isalpha isgraph islower isprint
+s isalnum isalpha isgraph islower isprint
+t isalnum isalpha isgraph islower isprint
+u isalnum isalpha isgraph islower isprint
+v isalnum isalpha isgraph islower isprint
+w isalnum isalpha isgraph islower isprint
+x isalnum isalpha isgraph islower isprint
+y isalnum isalpha isgraph islower isprint
+z isalnum isalpha isgraph islower isprint
+{ isgraph isprint ispunct
+| isgraph isprint ispunct
+} isgraph isprint ispunct
+~ isgraph isprint ispunct
+ 127:  iscntrl
+
+
+SEQUENTIAL EXECUTION TIME: 12154
+PARALLEL EXECUTION TIME: 12154
+SPEEDUP:    1.00
+NUMBER OF PROCESSORS USED: 1
+NUMBER OF PROCESSES CREATED: 1
+*TERMINATE C* SYSTEM
+

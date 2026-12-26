@@ -155,10 +155,7 @@ namespace Cstar
         }
         if (WITHVALUE) {
             proc->T = OLDT + 1;
-            il->S[proc->T] = il->S[RESULT];
-            if (il->S[proc->T] == RTAG) {
-                il->RS[proc->T] = il->RS[RESULT];
-            }
+            LOADWORD(il, proc->T, RESULT);
         } else {
             proc->T = OLDT;
         }

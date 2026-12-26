@@ -1,0 +1,14 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*receiver is processor    2
+received ABCDEFGHIJKLMNOPQRSTUVWX in processor    2
+
+
+SEQUENTIAL EXECUTION TIME: 1028
+PARALLEL EXECUTION TIME: 761
+SPEEDUP:    1.35
+NUMBER OF PROCESSORS USED: 4
+NUMBER OF PROCESSES CREATED: 4
+*TERMINATE C* SYSTEM
+

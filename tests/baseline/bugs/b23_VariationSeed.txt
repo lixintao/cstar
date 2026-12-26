@@ -1,0 +1,13 @@
+Successfully Compiled
+
+To View a Complete Program Listing, See File LISTFILE.TXT
+*Random Number Seed for Variation: done
+
+
+SEQUENTIAL EXECUTION TIME: 12907
+PARALLEL EXECUTION TIME: 3545
+SPEEDUP:    3.64
+NUMBER OF PROCESSORS USED: 8
+NUMBER OF PROCESSES CREATED: 9
+**TERMINATE C* SYSTEM
+

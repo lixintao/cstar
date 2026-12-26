@@ -6,7 +6,9 @@ This edition is based on <https://github.com/dde/cstar>.
 
 - CUDA: kernels, launches, shared memory, atomics and shuffles on a model of an NVIDIA Tesla T4;
 - the browser workbench (`cstar --gui`): editor, debugger, profile charts, online help;
-- the source divided into modules, with comments throughout; a test suite; the book on the design.
+- the source divided into modules, with comments throughout; the book on the design;
+- a test suite with saved outputs (`tests/baseline`), following Dan Evans' regression method;
+- C\* in Jupyter notebooks (`jupyter`), an idea of Dan Evans.
 
 ## Corrections and smaller changes
 
@@ -26,6 +28,8 @@ Language and compiler:
 - errors in an `#include` file show the file name and its line.
 
 Simulator:
+- a float that was never written, or was cleared by `cudaMemset`, reads as 0.0 (it read as the
+  last float that the stack word had held);
 - messages on a stream are delivered in the order sent, even before the reader's first
   receive; no false deadlock when every processor is in use; string literals no longer
   halt multicomputer programs with a remote-reference error;
