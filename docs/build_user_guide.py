@@ -4,9 +4,9 @@
 
   dist/Using-Cstar-2027.html   one self-contained, accessible web page (images embedded)
   dist/Using-Cstar-2027.docx   Word (headings, alt text on every figure, header rows on tables)
-  dist/Using-Cstar-2027.pdf    tagged PDF (LibreOffice), with bookmarks; skipped without LibreOffice
+  dist/Using-Cstar-2027.pdf    tagged PDF with bookmarks (LibreOffice, or Microsoft Word)
 
-Needs pandoc and python-docx; the PDF needs LibreOffice (soffice) on the PATH.
+Needs pandoc and python-docx; the PDF needs LibreOffice (soffice) on the PATH, or Word.
 The screenshots in user-guide-images/ were made with headless Chrome from `cstar --gui`.
 """
 import os
@@ -129,6 +129,18 @@ def postprocess(path):
     d.save(path)
 
 
+def word_pdf(docx_path, pdf_path):
+    """Export a tagged PDF with a bookmark for every heading, using Microsoft Word."""
+    ps = ("$w = New-Object -ComObject Word.Application; $w.Visible = $false; $w.DisplayAlerts = 0; try { "
+          f"$d = $w.Documents.Open('{docx_path}', $false, $true); "
+          f"$d.ExportAsFixedFormat('{pdf_path}', 17, $false, 0, 0, 1, 1, 0, $true, $true, 1, $true); "
+          "$d.Close(0) } finally { $w.Quit() }")
+    try:
+        subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)
+    except (OSError, subprocess.CalledProcessError) as e:
+        print("PDF skipped (needs LibreOffice or Microsoft Word):", e)
+
+
 def main():
     os.makedirs(DIST, exist_ok=True)
     css = os.path.join(DIST, "_guide.css")
@@ -152,7 +164,7 @@ def main():
              '"PDFUACompliance":{"type":"boolean","value":"true"}}',
              "--outdir", DIST, out])
     else:
-        print("LibreOffice not found: no PDF")
+        word_pdf(out, os.path.join(DIST, NAME + ".pdf"))
 
 
 if __name__ == "__main__":

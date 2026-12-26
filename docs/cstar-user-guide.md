@@ -71,6 +71,7 @@ You should see these files and folders:
 | `cstar-linux` | the simulator for 64-bit Linux |
 | `stdlib.h`, `math.h`, `string.h`, `ctype.h`, `mpi.h`, `cuda.h`, `cuda_runtime.h` | C\* header files: keep them next to the simulator |
 | `README.txt` | a short version of this guide |
+| `MAC-START-HERE.txt` | Mac only: how to allow C\* to run |
 | `Using-Cstar-2027.pdf`, `.html`, `.docx` | this guide |
 | `GUI_first_steps.mp4` | a 4-minute video tour of the workbench |
 | `examples/` | textbook programs (rank sort, Jacobi, N-body, ...) and `first-programs/` |
@@ -79,29 +80,41 @@ You should see these files and folders:
 ## 1.3 macOS only: allow the simulator to run
 
 macOS blocks programs downloaded from the internet that are not signed by a registered Apple
-developer. Do this once, in the Terminal window of step 3:
+developer. C\* is free courseware and is not signed, so you allow it yourself, **once**. The same steps
+are in `MAC-START-HERE.txt`.
 
-1. Make the program executable:
+1. In the Terminal window of section 1.2, step 3, type these two lines, and press Enter after each:
 
         chmod +x cstar-mac
+        xattr -c cstar-mac
 
-2. See whether macOS has put it in *quarantine*:
+   The first line makes the file a program that can run. The second removes the block, for this one
+   file only. Both print nothing when they work.
+2. Start C\*:
 
-        ls -l@ cstar-mac
+        ./cstar-mac examples/RankSort.c
 
-   If the output has a line `com.apple.quarantine`, the program is blocked.
-3. Remove the block:
+   You should see `RankSort.c Successfully Compiled` and, at the end, `SPEEDUP:   97.10`.
 
-        xattr -d com.apple.quarantine cstar-mac
+If something else happens:
 
-   If it answers "No such xattr", the program was not blocked; ignore the message.
-4. Run `ls -l@ cstar-mac` again: the `com.apple.quarantine` line is gone.
+| What you see | What to do |
+|---|---|
+| a window: "cstar-mac" Not Opened, or Apple could not verify it, or its developer cannot be verified | click **Done** or **Cancel**, *not* **Move to Trash**; then do step 1 |
+| `No such file or directory` | Terminal is in another folder: repeat section 1.2, step 3 |
+| `permission denied` | type the `chmod` line again |
+| `killed` | type the `xattr` line again; if it stays, unzip a fresh copy and repeat step 1 |
+| Terminal asks for access to your Desktop, Documents or Downloads folder | click **Allow** |
+| `cstar-mac` has disappeared | it was moved to the Trash: unzip the package again and do step 1 |
 
-If macOS still says the program "cannot be opened", open **System Settings > Privacy &
-Security**, scroll down to the message about `cstar-mac`, and click **Open Anyway**.
+If the block remains, try to start C\* once more, then open **System Settings > Privacy & Security**, scroll
+down to the message about `cstar-mac`, and click **Open Anyway**. A Mac managed by an employer
+or school may not allow this; use another computer, or ask its IT department.
+
+Start C\* from Terminal, not by double-clicking it. After a newer version of the package, do step 1 again.
+Use these commands only for programs whose source you trust, such as this package from the course site.
 
 You do **not** need Rosetta: `cstar-mac` runs natively on both Apple-silicon and Intel Macs.
-(Older C\* versions had separate `cstar-m1` and `cstar-mac` programs.)
 
 **Linux only:** type `chmod +x cstar-linux` once.
 
